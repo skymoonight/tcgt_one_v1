@@ -1,0 +1,121 @@
+data:
+  root: "./data/cadets_day"
+  idmap: "./data/idmap/global_ids.pkl"
+  precomputed_root: "./data/precomputed_windows"
+  window_min: 15
+  stride_min: 5
+  time_bucket_sec: 5
+  k_hop: 2
+  # 동적 샘플링이 사용할 기본 상한. min_quota_per_type와 결합되어
+  # 희귀 타입의 엣지를 우선 보존하면서도 GPU 메모리 한도를 유지한다.
+  max_edges_per_type: 12
+  max_buckets: 128
+  max_nodes: 4096
+  rare_sampling: true
+  lambda_ifreq: 0.6
+  lambda_pmi: 0.3
+  lambda_burst: 0.1
+  min_quota_per_type: 1
+  sketch_dim: 32
+  max_cached_days: 2
+  include_metadata: false  # set true when exporting evaluation metadata
+  train_days:
+    - "20180403"
+    - "20180404"
+    - "20180405"
+    - "20180406"
+    - "20180407"
+    - "20180408"
+    - "20180409"
+    - "20180410"
+    - "20180411"
+    - "20180412"
+    - "20180413"
+  train_exclude:
+    "20180405":
+      - start: "2018-04-05 12:00:00"
+    "20180406":
+      - start: "2018-04-06 11:21:00"
+    "20180411":
+      - start: "2018-04-11 15:08:00"
+    "20180412":
+      - start: "2018-04-12 14:00:00"
+    "20180413":
+      - start: "2018-04-13 09:04:00"
+  val_days:
+    - "20180407"
+  eval_days:
+    - "20180406"
+    - "20180411"
+    - "20180412"
+    - "20180413"
+  test_days:
+    - "20180406"
+    - "20180411"
+    - "20180412"
+    - "20180413"
+  ground_truth_intervals:
+    BSD1:
+      start: "2018-04-06 11:21:00"
+      end: "2018-04-06 12:08:00"
+    BSD2:
+      start: "2018-04-11 15:08:00"
+      end: "2018-04-11 15:15:00"
+    BSD3:
+      start: "2018-04-12 14:00:00"
+      end: "2018-04-12 14:38:00"
+    BSD4:
+      start: "2018-04-13 09:04:00"
+      end: "2018-04-13 09:15:00"
+  label_min_overlap: 60
+
+model:
+  d_model: 128
+  layers: 3
+  heads: 4
+  ffn_mult: 1.5
+  dropout: 0.1
+  num_relations: 512
+  edge_bias: true
+  mem_dim: 48
+  memory_max_nodes: 250000
+  memory_decay: 0.98
+  node_aux: true
+  use_trainable_text_proj: true
+  text_proj_type: transformer  # options: transformer (default), mlp, cnn
+  text_proj_chunk: 16
+  pretext: true
+  soft_boundary: true
+  nu: 0.03
+
+train:
+  epochs: 100
+  batch_size: 8
+  gradient_accumulation_steps: 16
+  shuffle: false
+  lr: 0.0003
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  precision: bf16
+  compile: false
+  sdpa: false
+  checkpoint_dir: "checkpoints"
+  warmup_epochs: 5
+  scheduler: cosine
+  memory_decay: 0.98
+  svdd:
+    soft_boundary: true
+    nu: 0.03
+    center_decay_beta: 0.01
+    topk_clip_percent: 2.0
+    topk_clip_epochs: 20
+  pretext:
+    warmup_epochs: 8
+
+loss:
+  main: deep_svdd
+  temp_consistency: 0.1
+  causal_smoothness: 0.1
+  node_aux: 0.2
+  mtr: 0.2
+  nbp: 0.1

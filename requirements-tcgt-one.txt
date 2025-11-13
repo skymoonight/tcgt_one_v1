@@ -1,0 +1,74 @@
+# TCGT-One Model Requirements
+# Compatible with Python 3.12, CUDA 12.1
+# Tested on PyTorch 2.4.1+cu121 for torch.compile compatibility
+
+# ==================================================
+# CORE PYTORCH ECOSYSTEM (CRITICAL VERSIONS)
+# ==================================================
+# Use PyTorch 2.4.1 for stable torch.compile support
+torch==2.4.1+cu121
+
+# PyTorch Geometric and Extensions - Must match PyTorch version exactly
+# Install from: https://data.pyg.org/whl/torch-2.4.0+cu121.html
+torch-geometric==2.7.0
+torch-scatter==2.1.2+pt24cu121
+torch-sparse==0.6.18+pt24cu121
+torch-cluster==1.6.3+pt24cu121
+torch-spline-conv==1.2.2+pt24cu121
+
+# ==================================================
+# SCIENTIFIC COMPUTING
+# ==================================================
+numpy==2.3.4
+scipy==1.16.3
+networkx==3.5
+
+# ==================================================
+# MACHINE LEARNING & DATA PROCESSING
+# ==================================================
+scikit-learn==1.6.1
+pandas==2.2.3
+matplotlib==3.10.1
+seaborn==0.13.2
+plotly==5.24.1
+
+# ==================================================
+# CONFIGURATION & UTILITIES
+# ==================================================
+pyyaml==6.0.2
+tqdm==4.67.1
+psutil==7.1.2
+xxhash==3.6.0
+
+# ==================================================
+# DEVELOPMENT & LOGGING
+# ==================================================
+jupyter==1.1.1
+ipython==8.32.0
+
+# ==================================================
+# INFRASTRUCTURE
+# ==================================================
+aiohttp==3.13.2
+requests==2.32.5
+fsspec==2025.10.0
+filelock==3.20.0
+setuptools==80.9.0
+typing-extensions==4.15.0
+
+# ==================================================
+# INSTALLATION INSTRUCTIONS
+# ==================================================
+# 1. Create virtual environment:
+#    python3.12 -m venv venv
+#    source venv/bin/activate
+#
+# 2. Install PyTorch first:
+#    pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+#
+# 3. Install PyTorch Geometric extensions:
+#    pip install torch-scatter torch-sparse torch-cluster torch-spline-conv torch-geometric \
+#        -f https://data.pyg.org/whl/torch-2.4.0+cu121.html
+#
+# 4. Install remaining packages:
+#    pip install -r requirements-tcgt-one.txt --find-links https://data.pyg.org/whl/torch-2.4.0+cu121.html

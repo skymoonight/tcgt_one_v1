@@ -1,0 +1,30 @@
+# TCGT-One Minimal Requirements
+# Core dependencies only - let pip resolve the rest
+
+# PyTorch ecosystem (CRITICAL: exact versions for compatibility)
+torch==2.4.1+cu121
+torch-geometric==2.7.0
+torch-scatter==2.1.2+pt24cu121
+torch-sparse==0.6.18+pt24cu121
+torch-cluster==1.6.3+pt24cu121
+torch-spline-conv==1.2.2+pt24cu121
+
+# Scientific computing
+numpy>=2.3.0,<2.4.0
+scipy>=1.16.0
+networkx>=3.5
+scikit-learn>=1.6.0
+
+# Data processing
+pandas>=2.2.0
+pyyaml>=6.0.0
+tqdm>=4.67.0
+psutil>=7.1.0
+
+# Configuration and utilities
+matplotlib>=3.10.0
+xxhash>=3.6.0
+
+# Install instructions:
+# pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+# pip install -r requirements-minimal.txt -f https://data.pyg.org/whl/torch-2.4.0+cu121.html
